@@ -1,10 +1,10 @@
 import type { Api, Model } from '@mariozechner/pi-ai';
 import { isDirectMiniMaxBaseUrl } from '../../shared/minimax';
 
-/** Apply the direct Flash contract after the SDK serializes its generic thinking settings. */
+/** Apply the direct always-thinking model contract after the SDK serializes its generic thinking settings. */
 export function normalizeMiniMaxPayload(payload: unknown, model: Model<Api>): unknown {
   if (
-    model.id !== 'MiniMax-M3.1-Flash' ||
+    !['MiniMax-M3.1-Flash', 'MiniMax-M4'].includes(model.id) ||
     !isDirectMiniMaxBaseUrl(model.baseUrl) ||
     !payload ||
     typeof payload !== 'object'

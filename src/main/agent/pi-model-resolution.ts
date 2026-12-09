@@ -159,6 +159,13 @@ const KNOWN_SYNTHETIC_MODEL_METADATA: Record<string, KnownSyntheticModelMetadata
     contextWindow: 1000000,
     maxTokens: 524288,
   },
+  'minimax-m4': {
+    reasoning: true,
+    input: ['text', 'image'],
+    cost: { input: 0.8, output: 3.1, cacheRead: 0.05, cacheWrite: 0 },
+    contextWindow: 1000000,
+    maxTokens: 262144,
+  },
   'minimax-m3': {
     reasoning: true,
     input: ['text', 'image'],
@@ -213,7 +220,7 @@ export function buildSyntheticPiModel(
 ): Model<Api> {
   const api = apiOverride || inferPiApi(protocol);
   const knownMetadata =
-    modelId.toLowerCase() === 'minimax-m3.1-flash' && !isDirectMiniMaxBaseUrl(baseUrl)
+    ['minimax-m3.1-flash', 'minimax-m4'].includes(modelId.toLowerCase()) && !isDirectMiniMaxBaseUrl(baseUrl)
       ? undefined
       : lookupSyntheticModelMetadata(modelId);
   const autoReasoning =

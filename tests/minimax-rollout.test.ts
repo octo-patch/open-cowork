@@ -57,6 +57,16 @@ describe('MiniMax ordinary text setup', () => {
     }
   });
 
+  it('offers direct M4 with its native request budget and adaptive thinking', () => {
+    expect(MINIMAX_TEXT_MODELS.some((model) => model.id === 'MiniMax-M4')).toBe(true);
+    const model = buildSyntheticPiModel('MiniMax-M4', 'anthropic', 'anthropic', 'https://api.minimax.io/anthropic');
+    expect(model).toMatchObject({ maxTokens: 262144, contextWindow: 1000000 });
+    expect(normalizeMiniMaxPayload({ thinking: { type: 'disabled' } }, model)).toMatchObject({
+      thinking: { type: 'adaptive' },
+      output_config: { effort: 'max' },
+    });
+  });
+
   it('sets direct Flash limits and retains explicit overrides', () => {
     expect(
       buildSyntheticPiModel(

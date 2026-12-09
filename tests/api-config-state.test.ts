@@ -265,7 +265,7 @@ describe('api config state helpers', () => {
       FALLBACK_PROVIDER_PRESETS.custom.models
         .map((item) => item.id)
         .filter((id) => id.startsWith('MiniMax-'))
-    ).toEqual(['MiniMax-M3.1-Flash', 'MiniMax-M3']);
+    ).toEqual(['MiniMax-M3.1-Flash', 'MiniMax-M4', 'MiniMax-M3']);
     expect(FALLBACK_PROVIDER_PRESETS.custom.models.map((item) => item.id)).toContain(
       'grok-code-fast-1'
     );
